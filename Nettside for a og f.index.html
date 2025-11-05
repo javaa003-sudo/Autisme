@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forbundet for autister og fosterbarn</title>
+<style>
+:root{
+  --bg1:#fff9e6;
+  --bg2:#fff3cc;
+  --accent:#fbbf24;
+  --accent2:#f59e0b;
+  --card-alpha:0.08;
+}
+body{
+  margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  color:#021025;line-height:1.5;
+}
+header{
+  position:sticky;top:0;z-index:60;display:flex;justify-content:space-between;align-items:center;
+  padding:0.6rem 1rem;background:linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  backdrop-filter:blur(6px);
+}
+header h1{
+  margin:0;font-size:1.2rem;font-weight:800;
+}
+nav a{
+  margin-right:0.6rem;text-decoration:none;padding:0.5rem 0.8rem;border-radius:999px;font-weight:700;color:#021025;
+  transition: transform 0.12s; border:1px solid rgba(255,255,255,0.06);
+}
+nav a:hover{transform:translateY(-3px); background:linear-gradient(90deg,var(--accent),var(--accent2)); color:white;}
+nav a.active{background:linear-gradient(90deg,var(--accent),var(--accent2)); color:white;}
+.card{border-radius:14px;padding:1rem;background:linear-gradient(180deg, rgba(255,255,255,var(--card-alpha)), rgba(255,255,255,var(--card-alpha))); box-shadow:0 8px 30px rgba(2,6,23,0.06); border:1px solid rgba(255,255,255,0.04); margin:1rem;}
+.hero{min-height:60vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:2rem;}
+.hero-card{max-width:920px;}
+.hero-card h2{margin:0; font-size:2rem;}
+.lead{margin:0.6rem 0 0.9rem; font-size:1.05rem;}
+.helpline-card{padding:1rem;margin:1rem auto;max-width:400px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));box-shadow:0 6px 20px rgba(0,0,0,0.06);}
+.helpline-card h3{margin-bottom:0.6rem;}
+.helpline-card ul{list-style:none;padding:0;margin:0;}
+.helpline-card li{margin:0.5rem 0;}
+.content{padding:1rem;margin:1rem auto;max-width:900px;}
+textarea,input{padding:0.5rem;border-radius:10px;border:1px solid rgba(0,0,0,0.1);}
+button{padding:0.6rem 1rem;border-radius:10px;border:none;background:linear-gradient(90deg,var(--accent),var(--accent2));color:white;font-weight:700;cursor:pointer;}
+.post{padding:0.7rem;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));margin-bottom:0.5rem;}
+.post h3{margin:0 0 0.3rem 0;}
+.post p{margin:0 0 0.2rem 0;}
+.post a{color:#f59e0b;text-decoration:underline;}
+footer{text-align:center;padding:1rem;color:rgba(2,6,23,0.6);}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Forbundet for autister og fosterbarn</h1>
+  <nav>
+    <a href="#home" class="tab active" onclick="activateView('home')">Hjem</a>
+    <a href="#autisme" class="tab" onclick="activateView('autisme')">Autisme</a>
+    <a href="#fosterbarn" class="tab" onclick="activateView('fosterbarn')">Fosterbarn</a>
+    <a href="#debatt" class="tab" onclick="activateView('debatt')">Debatt</a>
+    <a href="#ressurser" class="tab" onclick="activateView('ressurser')">Ressurser</a>
+    <a href="#chat" class="tab" onclick="activateView('chat')">Chat</a>
+  </nav>
+</header>
+
+<!-- Hjem -->
+<section id="view-home" class="view" style="display:block;">
+  <div class="hero hero-card card">
+    <h2>Velkommen til Fellesskap 🌈</h2>
+    <p class="lead">Et trygt sted for autister og fosterbarn. Her kan du finne venner, dele erfaringer og være stolt av hvem du er.</p>
+  </div>
+  <div class="helpline-card card">
+    <h3>Nødtelefoner</h3>
+    <ul>
+      <li><strong>Mental Helse:</strong> 116 123</li>
+      <li><strong>Alarm:</strong> 113</li>
+      <li><strong>Barnevern:</strong> 116 111</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Autisme -->
+<section id="view-autisme" class="view card" style="display:none;">
+  <div class="content">
+    <h2>Autisme</h2>
+    <p>Her kan du lese om autisme, erfaringer, rettigheter og tips for ungdom.</p>
+    <p><a href="https://www.autismeforbundet.no" target="_blank">https://www.autismeforbundet.no</a></p>
+  </div>
+</section>
+
+<!-- Fosterbarn -->
+<section id="view-fosterbarn" class="view card" style="display:none;">
+  <div class="content">
+    <h2>Fosterbarn</h2>
+    <p>Informasjon, tips og støtte for ungdom som har vært fosterbarn.</p>
+    <p><a href="https://www.barnevern.no" target="_blank">https://www.barnevern.no</a></p>
+  </div>
+</section>
+
+<!-- Debatt -->
+<section id="view-debatt" class="view card" style="display:none;">
+  <div class="content">
+    <h2>Debattinnlegg</h2>
+    <div id="postList">
+      <div class="post">
+        <h3>Tilpasset opplæring på Lillebekk</h3>
+        <p>Diskuter erfaringer og tips for individuell tilpasning i skolen.</p>
+        <a href="https://example.com/lillebekk" target="_blank">https://example.com/lillebekk</a>
+      </div>
+    </div>
+    <textarea id="newPostText" placeholder="Skriv nytt innlegg her..." style="width:100%;margin-top:0.5rem;"></textarea>
+    <button onclick="addPost()">Legg til innlegg</button>
+  </div>
+</section>
+
+<!-- Ressurser -->
+<section id="view-ressurser" class="view card" style="display:none;">
+  <div class="content">
+    <h2>Ressurser</h2>
+    <p><strong>Autisme-guide:</strong> <a href="https://www.autismeforbundet.no" target="_blank">https://www.autismeforbundet.no</a></p>
+    <p><strong>Støtte for fosterbarn:</strong> <a href="https://www.barnevern.no" target="_blank">https://www.barnevern.no</a></p>
+    <p><strong>Tips for selvfølelse:</strong> <a href="https://www.mentalhelse.no" target="_blank">https://www.mentalhelse.no</a></p>
+  </div>
+</section>
+
+<!-- Chat -->
+<section id="view-chat" class="view card" style="display:none;">
+  <div class="content">
+    <h2>Sanntid-chat</h2>
+    <div id="chatMessages" style="height:300px;overflow:auto;padding:0.5rem;border:1px solid #ccc;"></div>
+    <form id="chatForm" style="margin-top:0.5rem;">
+      <input type="text" id="chatInput" placeholder="Skriv melding..." style="width:70%;padding:0.5rem;">
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</section>
+
+<footer>© 2025 Fellesskap — Stolthet, fellesskap og støtte</footer>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<script>
+// Faner
+function activateView(name){
+  document.querySelectorAll('.view').forEach(v=>v.style.display='none');
+  const el=document.getElementById('view-'+name);
+  if(el) el.style.display='block';
+  document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+  document.querySelector('nav a[href="#'+name+'"]').classList.add('active');
+}
+
+// Debattinnlegg
+function addPost(){
+  const text=document.getElementById('newPostText').value; if(!text) return;
+  const list=document.getElementById('postList');
+  const div=document.createElement('div'); div.className='post';
+  const h3=document.createElement('h3'); h3.textContent='Nytt innlegg';
+  const p=document.createElement('p'); p.textContent=text;
+  div.appendChild(h3); div.appendChild(p); list.appendChild(div);
+  document.getElementById('newPostText').value='';
+}
+
+// Skjult redigeringsmodus
+let editing=false;
+document.addEventListener('keydown',function(e){
+  if(e.ctrlKey && e.key.toLowerCase()==='e'){
+    editing=!editing;
+    toggleEditing(editing);
+    alert(editing?"Redigeringsmodus aktivert":"Redigeringsmodus deaktivert");
+  }
+});
+function toggleEditing(state){
+  document.querySelectorAll('.content, .hero-card').forEach(el=>el.contentEditable=state);
+}
+document.addEventListener('keydown',function(e){
+  if(e.ctrlKey && e.key.toLowerCase()==='s'){
+    e.preventDefault();
+    document.querySelectorAll('.content, .hero-card').forEach((el,i)=>{
+      localStorage.setItem('editable_'+i, el.innerHTML);
+    });
+    alert("Endringer lagret lokalt!");
+  }
+});
+window.addEventListener('load',function(){
+  document.querySelectorAll('.content, .hero-card').forEach((el,i)=>{
+    const saved=localStorage.getItem('editable_'+i);
+    if(saved) el.innerHTML=saved;
+  });
+});
+
+// Firebase config (erstatt med din egen)
+const firebaseConfig = {
+  apiKey: "DIN_API_KEY",
+  authDomain: "PROSJEKT_ID.firebaseapp.com",
+  projectId: "PROSJEKT_ID",
+  storageBucket: "PROSJEKT_ID.appspot.com",
+  messagingSenderId: "SENDER_ID",
+  appId: "APP_ID"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+const chatForm = document.getElementById('chatForm');
+const chatInput = document.getElementById('chatInput');
+const chatMessages = document.getElementById('chatMessages');
+
+chatForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  const msg = chatInput.value.trim();
+  if(msg){
+    db.collection('messages').add({
+      text: msg,
+      timestamp: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    chatInput.value='';
+  }
+});
+
+db.collection('messages').orderBy('timestamp')
+  .onSnapshot(snapshot=>{
+    chatMessages.innerHTML='';
+    snapshot.forEach(doc=>{
+      const div = document.createElement('div');
+      div.textContent = doc.data().text;
+      div.className='post';
+      chatMessages.appendChild(div);
+    });
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  });
+</script>
+
+</body>
+</html>
