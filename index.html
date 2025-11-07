@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A & F – Forbundet for autister og fosterbarn</title>
+<style>
+body {
+  font-family: 'Trebuchet MS', sans-serif;
+  margin:0;
+  padding:0;
+  color:#333;
+  background: linear-gradient(to bottom right,#fff5d7,#ffe6cc);
+}
+header {
+  background: linear-gradient(to right,#ffc966,#ff9966);
+  color:#222;
+  padding:8px 15px;
+  text-align:center;
+  border-radius:0 0 20px 20px;
+}
+header h1{font-size:1.6rem;margin:4px 0;}
+header .logo{font-size:2rem;font-weight:bold;letter-spacing:3px;color:#ff6600;}
+nav {
+  display:flex;flex-wrap:wrap;justify-content:center;
+  background:#ffb366;padding:6px 0;border-radius:12px;margin:10px;
+}
+nav button {
+  background:linear-gradient(to right,#ffd699,#ffb366);
+  color:#333;border:none;margin:4px;padding:9px 18px;
+  border-radius:20px;cursor:pointer;font-weight:bold;font-size:1rem;
+  transition:background .3s,transform .2s;
+}
+nav button:hover{background:linear-gradient(to right,#ffe6b3,#ffc966);transform:scale(1.05);}
+section {
+  padding:25px;display:none;max-width:900px;margin:10px auto;
+  line-height:1.7;background:rgba(255,255,255,.85);
+  border-radius:20px;box-shadow:0 4px 12px rgba(0,0,0,.1);
+}
+section.active{display:block;}
+.escape-layout{
+  display:flex;flex-direction:row;align-items:flex-start;
+  justify-content:space-between;gap:20px;margin-top:0;
+}
+.escape-container{
+  display:flex;flex-direction:row;gap:15px;flex-wrap:nowrap;
+  align-items:center;flex:1;
+}
+button.choice-btn{
+  padding:15px;border-radius:25px;
+  background:linear-gradient(to right,#ffd699,#ffb366);
+  color:#333;font-weight:bold;cursor:pointer;text-align:center;
+  min-width:130px;transition:background .3s,transform .2s;
+}
+button.choice-btn:hover{
+  background:linear-gradient(to right,#ffe6b3,#ffc966);
+  transform:scale(1.03);
+}
+#response{
+  font-weight:bold;color:#ff6600;font-size:1rem;
+  flex-basis:230px;text-align:left;
+  background:rgba(255,255,255,.6);
+  border-radius:15px;padding:10px;
+  box-shadow:0 2px 8px rgba(0,0,0,.05);
+}
+@media (max-width:900px){
+  .escape-layout{flex-direction:column;align-items:center;}
+  .escape-container{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px;}
+  #response{text-align:center;margin-top:5px;width:100%;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">A & F</div>
+  <h1>Velkommen alle autister og fosterbarn</h1>
+</header>
+
+<nav>
+  <button onclick="showSection('home')">Hjem</button>
+  <button onclick="showSection('autism')">Autisme</button>
+  <button onclick="showSection('foster')">Fosterbarn</button>
+  <button onclick="showSection('resources')">Ressurser</button>
+  <button onclick="showSection('debate')">Debattinnlegg</button>
+  <button onclick="showSection('escapeRoom')">Escape Room</button>
+</nav>
+
+<section id="home" class="active">
+  <p>Et varmt og trygt sted for alle barn og unge. Her kan du finne støtte, fellesskap og kunnskap som hjelper deg å stå støtt i hvem du er.</p>
+  <h3>Nødtelefoner</h3>
+  <ul>
+    <li>116 123 – Mental Helse Hjelpetelefon</li>
+    <li>116 111 – Barnevernsvakten</li>
+  </ul>
+</section>
+
+<section id="autism">
+  <h2>Autisme</h2>
+  <p>Autisme bidrar til at du er unik, gir omgivelsene nye perspektiver og gjør deg mer tolerant. Du vet hvordan det er å streve sosialt, med rigiditet og sensoriske utfordringer. For mange kan det også føles ensomt og ikke finne plassen sin i sosiale settinger. Kanskje virker det som om alle andre snakker, og glemmer å gi deg rom til å delta i samtalen?</p>
+  <ul><li><a href="https://autismeforeningen.no/" target="_blank">Autismeforeningen</a></li></ul>
+</section>
+
+<section id="foster">
+  <h2>Fosterbarn</h2>
+  <p>Det kan være utfordrende å flytte og bo i et fosterhjem. Spesielt vanskelig er det når alt er nytt. Du har opplevd mye, som barn og ungdom ikke skal trenge å måtte erfare, men det har gitt deg nyttige perspektiver på livet. Noen ganger vil det oppleves som vanskeligere å være fosterbarn. Man stiller gjerne spørsmålet om hvor man hører hjemme. Selv om det er lettere sagt enn gjort, så ikke la andre få bestemme hva som skal være ditt hjem. Et fosterhjem kan by på mange muligheter, omsorg og trygghet.</p>
+  <ul><li><a href="https://www.fosterhjemsforening.no/" target="_blank">Fosterhjemsforeningen</a></li></ul>
+</section>
+
+<section id="resources">
+  <h2>Ressurser</h2>
+  <ul>
+    <li><a href="https://autismeforeningen.no/" target="_blank">Autismeforeningen</a></li>
+    <li><a href="https://www.fosterhjemsforening.no/" target="_blank">Fosterhjemsforeningen</a></li>
+    <li><a href="https://mentalhelse.no/" target="_blank">Mental Helse</a></li>
+  </ul>
+</section>
+
+<section id="debate">
+  <h2>Debattinnlegg</h2>
+  <p>Eksempeltekst fra virkeligheten:</p>
+  <a href="https://www.f-b.no/elever-og-larere-ved-glemmen-videregaende-skole-i-fredrikstad-kjemper-for-a-beholde-avdeling-lillebekk/o/5-59-3412638"
+     target="_blank"
+     style="color:#ff6600;font-weight:bold;">
+     Elever og lærere ved Glemmen kjemper for å beholde avdeling Lillebekk
+  </a>
+  <hr>
+  <textarea id="debateInput" rows="5" cols="50" placeholder="Skriv ditt eget debattinnlegg her..."></textarea><br><br>
+  <button onclick="saveDebate()">Lagre innlegg</button>
+  <div id="debateSaved" style="color:green;font-weight:bold;margin-top:10px;"></div>
+</section>
+
+<section id="escapeRoom">
+  <h2>Escape Room</h2>
+  <div id="escapeTasks"></div>
+</section>
+
+<script>
+function showSection(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function saveDebate(){
+  localStorage.setItem('debatePost',document.getElementById('debateInput').value);
+  document.getElementById('debateSaved').textContent="Innlegget er lagret!";
+}
+const scenarios=[
+{q:"Autistisk elev er sjenert og snakker lite. Hva gjør du?",choices:[{text:"Snakk rolig og gi tid",empathy:true},{text:"Still enkle spørsmål",empathy:true},{text:"La dem delta når de vil",empathy:false}]},
+{q:"Fosterbarn opplever hjemlengsel. Hvordan kan du støtte?",choices:[{text:"Lytt og bekreft følelsene",empathy:true},{text:"Del egne erfaringer",empathy:true},{text:"Planlegg hyggelige aktiviteter",empathy:false}]},
+{q:"Autistisk elev blir stresset under gruppeaktivitet. Hva gjør du?",choices:[{text:"Foreslå pause",empathy:true},{text:"Finn et rolig sted",empathy:true},{text:"Ignorer reaksjonen",empathy:false}]},
+{q:"Fosterbarn føler seg utenfor klassen. Hva gjør du?",choices:[{text:"Inkluder i aktiviteter",empathy:true},{text:"Spør om behov",empathy:true},{text:"La det gå over av seg selv",empathy:false}]},
+{q:"Autistisk elev unngår øyekontakt. Hva gjør du?",choices:[{text:"Respekter grensen",empathy:true},{text:"Tving til øyekontakt",empathy:false},{text:"Snakk på en trygg måte",empathy:true}]},
+{q:"Fosterbarn blir sint etter telefonsamtale med biologiske foreldre. Hva gjør du?",choices:[{text:"Gi rom og lytt",empathy:true},{text:"Si de må roe seg ned",empathy:false},{text:"Forsøk å forstå følelsen",empathy:true}]},
+{q:"Autistisk elev liker rutiner. Hvordan støtter du det?",choices:[{text:"Forbered endringer",empathy:true},{text:"Overrask ofte",empathy:false},{text:"Gi tydelige planer",empathy:true}]},
+{q:"Fosterbarn sliter med tillit. Hva gjør du?",choices:[{text:"Vær tålmodig",empathy:true},{text:"Krev rask tillit",empathy:false},{text:"Bygg små skritt",empathy:true}]},
+{q:"Autistisk elev dekker ørene i støy. Hva gjør du?",choices:[{text:"Tilby øreklokker",empathy:true},{text:"Si de må tåle det",empathy:false},{text:"Finn roligere plass",empathy:true}]},
+{q:"Fosterbarn gråter om kvelden. Hva gjør du?",choices:[{text:"Vis omsorg",empathy:true},{text:"La dem være alene",empathy:false},{text:"Tilby trygg samtale",empathy:true}]},
+{q:"Autistisk elev forstår ikke ironi. Hva gjør du?",choices:[{text:"Snakk konkret",empathy:true},{text:"Bruk mer ironi",empathy:false},{text:"Forklar uttrykk",empathy:true}]},
+{q:"Fosterbarn føler seg ikke ønsket. Hva gjør du?",choices:[{text:"Bekreft verdi",empathy:true},{text:"Unngå samtalen",empathy:false},{text:"Skap trygghet",empathy:true}]},
+{q:"Autistisk elev liker faste plasser. Hva gjør du?",choices:[{text:"La dem velge plass",empathy:true},{text:"Bytt plass ofte",empathy:false},{text:"Informer om endringer",empathy:true}]},
+{q:"Fosterbarn får dårlig karakter og mister motivasjon. Hva gjør du?",choices:[{text:"Ros innsats",empathy:true},{text:"Kritiser hardt",empathy:false},{text:"Tilby støtte",empathy:true}]},
+{q:"Autistisk elev trekker seg unna i friminutt. Hva gjør du?",choices:[{text:"La dem ha pause",empathy:true},{text:"Tving til lek",empathy:false},{text:"Spør om de ønsker selskap",empathy:true}]},
+{q:"Fosterbarn har vanskelig dag. Hva gjør du?",choices:[{text:"Spør hvordan det går",empathy:true},{text:"Overse det",empathy:false},{text:"Gi trygghet",empathy:true}]},
+{q:"Autistisk elev reagerer sterkt på lys. Hva gjør du?",choices:[{text:"Dempe belysning",empathy:true},{text:"Si at det ikke er farlig",empathy:false},{text:"Tilby solbriller",empathy:true}]},
+{q:"Fosterbarn savner tidligere familie. Hva gjør du?",choices:[{text:"Lytt åpent",empathy:true},{text:"Unngå temaet",empathy:false},{text:"La dem dele minner",empathy:true}]},
+{q:"Autistisk elev ønsker klar struktur. Hva gjør du?",choices:[{text:"Lag tydelig plan",empathy:true},{text:"Endre uten å si fra",empathy:false},{text:"Bruk visuelle hjelpemidler",empathy:true}]},
+{q:"Fosterbarn føler seg alene. Hva gjør du?",choices:[{text:"Vis interesse",empathy:true},{text:"Trekk deg unna",empathy:false},{text:"Oppmuntre kontakt",empathy:true}]},
+{q:"Autistisk elev snakker om særinteresse. Hva gjør du?",choices:[{text:"Lytt nysgjerrig",empathy:true},{text:"Avbryt",empathy:false},{text:"Still spørsmål",empathy:true}]},
+{q:"Fosterbarn føler seg misforstått. Hva gjør du?",choices:[{text:"Bekreft følelser",empathy:true},{text:"Avfei det",empathy:false},{text:"Spør hva de mener",empathy:true}]},
+{q:"Autistisk elev har sterk rutine på klær. Hva gjør du?",choices:[{text:"Aksepter valget",empathy:true},{text:"Tving variasjon",empathy:false},{text:"Snakk om komfort",empathy:true}]},
+{q:"Fosterbarn har mareritt. Hva gjør du?",choices:[{text:"Vær rolig tilstede",empathy:true},{text:"Si at det bare er drømmer",empathy:false},{text:"Spør om de vil snakke",empathy:true}]},
+{q:"Autistisk elev får panikk under endring. Hva gjør du?",choices:[{text:"Gi forutsigbarhet",empathy:true},{text:"Si det ikke er noe å være redd for",empathy:false},{text:"Gi trygg støtte",empathy:true}]},
+{q:"Fosterbarn trekker seg unna voksne. Hva gjør du?",choices:[{text:"Vær tålmodig",empathy:true},{text:"Tving samtale",empathy:false},{text:"Bygg gradvis relasjon",empathy:true}]},
+{q:"Autistisk elev mister fokus. Hva gjør du?",choices:[{text:"Gi korte instruksjoner",empathy:true},{text:"Kjeft",empathy:false},{text:"Gi pauser",empathy:true}]},
+{q:"Fosterbarn føler seg glemt. Hva gjør du?",choices:[{text:"Vis at du bryr deg",empathy:true},{text:"Si at de overreagerer",empathy:false},{text:"Gi trygghet",empathy:true}]},
+{q:"Autistisk elev reagerer på lyder. Hva gjør du?",choices:[{text:"Tilby stille område",empathy:true},{text:"Be dem skjerpe seg",empathy:false},{text:"Gi hjelpemidler",empathy:true}]},
+{q:"Fosterbarn blir trist ved høytider. Hva gjør du?",choices:[{text:"Snakk om savn",empathy:true},{text:"Unngå tema",empathy:false},{text:"Finn nye tradisjoner",empathy:true}]},
+{q:"Autistisk elev opplever sosialt press. Hva gjør du?",choices:[{text:"Gi trygg plass",empathy:true},{text:"Si de må tilpasse seg",empathy:false},{text:"Snakk sammen",empathy:true}]},
+{q:"Fosterbarn vil ikke på skolen. Hva gjør du?",choices:[{text:"Finn årsak",empathy:true},{text:"Straff",empathy:false},{text:"Snakk rolig",empathy:true}]},
+{q:"Autistisk elev liker ensomhet. Hva gjør du?",choices:[{text:"Respekter behovet",empathy:true},{text:"Tving til fellesskap",empathy:false},{text:"Tilby lavterskel kontakt",empathy:true}]},
+{q:"Fosterbarn er redd for å feile. Hva gjør du?",choices:[{text:"Trygg på at feil er ok",empathy:true},{text:"Krav om perfeksjon",empathy:false},{text:"Ros innsats",empathy:true}]},
+{q:"Autistisk elev blir sint av uventede hendelser. Hva gjør du?",choices:[{text:"Forklar endringer",empathy:true},{text:"Si de overreagerer",empathy:false},{text:"Gi forutsigbarhet",empathy:true}]},
+{q:"Fosterbarn savner søsken. Hva gjør du?",choices:[{text:"Lytt og støtt",empathy:true},{text:"Avfei",empathy:false},{text:"Finn måter å holde kontakt",empathy:true}]},
+{q:"Autistisk elev trenger ro etter skoledagen. Hva gjør du?",choices:[{text:"Gi tid alene",empathy:true},{text:"Planlegg aktivitet",empathy:false},{text:"Spør hva som hjelper",empathy:true}]},
+{q:"Fosterbarn har lite selvtillit. Hva gjør du?",choices:[{text:"Gi ros og trygghet",empathy:true},{text:"Ignorer usikkerhet",empathy:false},{text:"Hjelp å finne styrker",empathy:true}]},
+{q:"Autistisk elev reagerer på endringer i plan. Hva gjør du?",choices:[{text:"Informer tidlig",empathy:true},{text:"Endre plutselig",empathy:false},{text:"Vis forståelse",empathy:true}]},
+{q:"Fosterbarn ønsker å bli forstått. Hva gjør du?",choices:[{text:"Spør og lytt",empathy:true},{text:"Avslutt samtale",empathy:false},{text:"Vær oppriktig interessert",empathy:true}]}
+];
+
+let currentScenario=0;
+function showScenario(i){
+  const s=scenarios[i];
+  document.getElementById('escapeTasks').innerHTML=`
+  <div class='escape-layout'>
+    <div class='escape-container'>
+      <h3>${s.q}</h3>
+      ${s.choices.map((c,j)=>`<button class='choice-btn' onclick='chooseOption(${i},${j})'>${c.text}</button>`).join('')}
+    </div>
+    <div id='response'></div>
+  </div>`;
+}
+function chooseOption(i,j){
+  const c=scenarios[i].choices[j];
+  document.getElementById('response').textContent=c.empathy?"Du viste empati og omsorg 🌟":"Tenk mer på hvordan du kan vise støtte og forståelse.";
+  currentScenario++;
+  setTimeout(()=>{
+    if(currentScenario<scenarios.length){showScenario(currentScenario);}
+    else{document.getElementById('escapeTasks').innerHTML="<h3>Gratulerer! Du har fullført Escape Roomet!</h3>";}
+  },1000);
+}
+document.querySelectorAll('nav button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    if(b.textContent==="Escape Room"){currentScenario=0;showScenario(currentScenario);}
+  });
+});
+</script>
+</body>
+</html>
